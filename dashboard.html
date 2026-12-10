@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Коллективист</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=PT+Sans+Narrow:wght@400;700&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F2EBDD;        /* слоновая кость, плакатная бумага */
+  --paper-2:#EAE1CF;
+  --ink:#1E2733;          /* почти чёрный с синевой */
+  --red:#C63A2B;          /* плакатный красный */
+  --red-dark:#A02C20;
+  --blue:#2B5B8A;         /* дайнековский синий */
+  --blue-dark:#1F4569;
+  --gold:#D9A441;
+  --line:#C9BCA2;
+  --white:#FBF7EE;
+  --muted:#6E6555;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:'PT Sans', sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  min-height:100vh;
+}
+h1,h2,h3,.narrow{font-family:'PT Sans Narrow', sans-serif}
+
+/* ============ ШАПКА ============ */
+header{
+  background:var(--ink);
+  color:var(--paper);
+  display:flex;align-items:center;gap:24px;
+  padding:0 28px;height:64px;
+  position:sticky;top:0;z-index:10;
+  border-bottom:4px solid var(--red);
+}
+.logo{display:flex;align-items:center;gap:12px}
+.logo svg{display:block}
+.logo .word{
+  font-family:'PT Sans Narrow',sans-serif;
+  font-weight:700;font-size:26px;letter-spacing:.06em;
+  text-transform:uppercase;
+}
+.logo .word span{color:var(--red)}
+.space-switch{
+  margin-left:20px;display:flex;align-items:center;gap:10px;
+  background:rgba(255,255,255,.08);padding:7px 14px;border-radius:2px;
+  font-size:14px;cursor:pointer;user-select:none;
+}
+.space-switch b{font-family:'PT Sans Narrow',sans-serif;letter-spacing:.03em}
+.space-switch .chev{color:var(--gold)}
+nav.main{margin-left:auto;display:flex;gap:4px}
+nav.main a{
+  color:var(--paper);text-decoration:none;font-size:14px;
+  font-family:'PT Sans Narrow',sans-serif;letter-spacing:.08em;text-transform:uppercase;
+  padding:8px 14px;border-radius:2px;opacity:.75;
+}
+nav.main a.active{background:var(--red);opacity:1}
+nav.main a:hover{opacity:1}
+.avatar{
+  width:34px;height:34px;border-radius:50%;
+  background:var(--blue);display:flex;align-items:center;justify-content:center;
+  font-family:'PT Sans Narrow',sans-serif;font-weight:700;color:#fff;
+  border:2px solid var(--gold);margin-left:8px;
+}
+
+/* ============ ДАЙНЕКОВСКИЙ ПЛАКАТНЫЙ БАННЕР ============ */
+.mural{
+  position:relative;height:120px;overflow:hidden;
+  background:linear-gradient(100deg, var(--blue-dark) 0%, var(--blue) 55%, #3D6FA0 100%);
+  border-bottom:4px solid var(--ink);
+}
+.mural .rays{
+  position:absolute;inset:0;
+  background:repeating-linear-gradient(115deg,
+    rgba(251,247,238,0) 0 42px,
+    rgba(251,247,238,.07) 42px 46px);
+}
+.mural .sun{
+  position:absolute;right:-40px;top:-60px;width:240px;height:240px;border-radius:50%;
+  background:radial-gradient(circle, rgba(217,164,65,.9) 0%, rgba(217,164,65,0) 70%);
+}
+.mural .inner{
+  position:relative;max-width:1240px;margin:0 auto;height:100%;
+  display:flex;align-items:center;padding:0 28px;gap:28px;
+}
+.mural h1{
+  color:var(--paper);font-size:34px;letter-spacing:.04em;text-transform:uppercase;
+  line-height:1.05;
+}
+.mural h1 small{
+  display:block;font-size:14px;font-weight:400;letter-spacing:.14em;
+  color:var(--gold);margin-top:6px;
+}
+.mural .figures{margin-left:auto;opacity:.95}
+.mural .stamp{
+  position:absolute;left:44px;bottom:-16px;
+  background:var(--red);color:var(--white);
+  font-family:'PT Sans Narrow',sans-serif;font-size:13px;letter-spacing:.2em;
+  text-transform:uppercase;padding:6px 16px;transform:rotate(-2deg);
+  box-shadow:4px 4px 0 rgba(30,39,51,.35);
+}
+
+/* ============ КАРКАС ============ */
+.layout{
+  max-width:1240px;margin:0 auto;padding:28px 28px 80px;
+  display:grid;grid-template-columns:300px 1fr;gap:32px;
+}
+
+/* --- левая колонка --- */
+aside .panel{margin-bottom:26px}
+.panel-title{
+  font-family:'PT Sans Narrow',sans-serif;font-weight:700;font-size:15px;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
+  border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:12px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.panel-title .n{background:var(--ink);color:var(--paper);padding:1px 7px;font-size:12px}
+.members{display:flex;flex-direction:column;gap:10px}
+.member{display:flex;align-items:center;gap:10px;font-size:14px}
+.member .role{margin-left:auto;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.member.lead{font-weight:700}
+.member.lead .role{color:var(--red)}
+.plus-member{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  border:2px dashed var(--line);padding:10px;border-radius:2px;
+  font-size:13px;color:var(--muted);cursor:pointer;margin-top:12px;
+}
+.plus-member:hover{border-color:var(--blue);color:var(--blue)}
+
+/* доска дежурства */
+.duty{
+  background:var(--white);border:2px solid var(--ink);padding:14px;
+  box-shadow:5px 5px 0 rgba(30,39,51,.15);
+}
+.duty .week{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:10px}
+.duty .day{
+  aspect-ratio:1;display:flex;align-items:center;justify-content:center;
+  font-family:'PT Sans Narrow',sans-serif;font-size:12px;font-weight:700;
+  border:1px solid var(--line);border-radius:2px;color:var(--muted);position:relative;
+}
+.duty .day.who{background:var(--blue);color:#fff;border-color:var(--blue-dark)}
+.duty .day.today{outline:3px solid var(--gold);outline-offset:-1px}
+.duty .who-label{
+  margin-top:10px;font-size:13px;text-align:center;color:var(--ink);
+  background:var(--paper-2);padding:6px;border-radius:2px;
+}
+.duty .who-label b{color:var(--red)}
+
+/* ============ ДОКУМЕНТ ============ */
+.doc-head{display:flex;align-items:flex-end;gap:18px;margin-bottom:6px}
+.doc-head h2{font-size:40px;letter-spacing:.02em;line-height:1}
+.doc-meta{margin-left:auto;font-size:13px;color:var(--muted);text-align:right}
+.doc-meta b{color:var(--ink)}
+.doc-toolbar{
+  display:flex;gap:6px;margin:18px 0 22px;align-items:center;
+}
+.btn{
+  font-family:'PT Sans Narrow',sans-serif;font-size:14px;letter-spacing:.06em;
+  text-transform:uppercase;border:2px solid var(--ink);background:var(--white);
+  padding:7px 16px;cursor:pointer;border-radius:2px;color:var(--ink);
+  box-shadow:3px 3px 0 rgba(30,39,51,.18);
+  transition:transform .05s, box-shadow .05s;
+}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(30,39,51,.18)}
+.btn.primary{background:var(--red);border-color:var(--red-dark);color:var(--white)}
+.btn.view{border-color:var(--line);box-shadow:none;background:transparent;opacity:.55}
+.btn.view.on{background:var(--ink);color:var(--paper);border-color:var(--ink);opacity:1}
+.doc-toolbar .spacer{flex:1}
+
+/* лента блоков */
+.blocks{display:flex;flex-direction:column;gap:0}
+.block{
+  position:relative;display:grid;grid-template-columns:44px 1fr;gap:14px;
+  padding:16px 10px 14px 0;border-bottom:1px dashed var(--line);
+}
+.block .num{
+  font-family:'PT Sans Narrow',sans-serif;font-weight:700;font-size:20px;
+  color:var(--paper);background:var(--blue);
+  display:flex;align-items:flex-start;justify-content:center;
+  width:34px;height:34px;margin-left:4px;transform:rotate(-4deg);
+  box-shadow:3px 3px 0 rgba(30,39,51,.2);
+}
+.block .num.owner{background:var(--red)}
+.block .body .text{font-size:16px;line-height:1.6}
+.block .body .text .check{color:var(--red);font-weight:700}
+.block .body .bar{
+  display:flex;align-items:center;gap:14px;margin-top:8px;
+  font-size:12.5px;color:var(--muted);
+}
+.block .bar .author{font-weight:700;color:var(--blue-dark)}
+.block:hover{background:rgba(255,255,255,.55)}
+.block-actions{
+  position:absolute;right:6px;top:14px;display:none;gap:6px;
+}
+.block:hover .block-actions{display:flex}
+.chip{
+  font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+  border:1.5px solid;border-radius:2px;padding:2px 8px;
+  font-family:'PT Sans Narrow',sans-serif;
+}
+.chip.resolved{color:#2F6B33;border-color:#2F6B33;background:rgba(47,107,51,.08)}
+.chip.open{color:var(--red);border-color:var(--red);background:rgba(198,58,43,.07)}
+.cbtn{
+  font-size:12.5px;color:var(--blue-dark);cursor:pointer;text-decoration:none;
+  display:inline-flex;align-items:center;gap:4px;
+}
+.cbtn.hot{color:var(--red);font-weight:700}
+
+/* добавление блока */
+.new-block{
+  margin-top:16px;border:2px dashed var(--line);border-radius:2px;
+  padding:14px;color:var(--muted);font-size:14px;cursor:pointer;
+  display:flex;align-items:center;gap:10px;transition:.15s;
+}
+.new-block:hover{border-color:var(--red);color:var(--red)}
+.new-block .plus{
+  width:26px;height:26px;background:var(--red);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:700;
+  transform:rotate(-4deg);font-family:'PT Sans Narrow',sans-serif;
+}
+
+/* ============ ПРАВАЯ ПАНЕЛЬ: ЗАДАЧИ И ОБСУЖДЕНИЕ ============ */
+.right-col{display:flex;flex-direction:column;gap:30px}
+
+.tasks .group{margin-bottom:18px}
+.tasks .group h4{
+  font-family:'PT Sans Narrow',sans-serif;font-size:13px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:8px;
+  display:flex;align-items:center;gap:8px;
+}
+.tasks .group h4::after{content:"";flex:1;height:2px;background:var(--line)}
+.tasks .group h4 .cnt{color:var(--red)}
+.task{
+  display:flex;align-items:center;gap:12px;
+  background:var(--white);border:1.5px solid var(--line);border-left:4px solid var(--blue);
+  padding:10px 12px;margin-bottom:8px;font-size:14.5px;
+}
+.task .tick{
+  width:20px;height:20px;border:2px solid var(--ink);border-radius:50%;
+  flex-shrink:0;cursor:pointer;
+}
+.task.done{opacity:.5;border-left-color:#7A9A5B}
+.task.done .tick{background:#7A9A5B;border-color:#7A9A5B}
+.task.done .title{text-decoration:line-through}
+.task .title{flex:1}
+.task .due{
+  font-family:'PT Sans Narrow',sans-serif;font-size:13px;color:var(--muted);
+  white-space:nowrap;
+}
+.task .due.soon{color:var(--red);font-weight:700}
+.task .repeat{
+  font-size:11px;color:var(--blue-dark);border:1px solid var(--blue);
+  padding:1px 6px;border-radius:2px;white-space:nowrap;
+  font-family:'PT Sans Narrow',sans-serif;letter-spacing:.05em;
+}
+.task .assignee{
+  width:26px;height:26px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'PT Sans Narrow',sans-serif;font-size:12px;font-weight:700;color:#fff;
+}
+.a-anna{background:var(--red)} .a-you{background:var(--blue)}
+
+/* обсуждение */
+.thread{background:var(--white);border:2px solid var(--ink);padding:16px;
+  box-shadow:5px 5px 0 rgba(30,39,51,.15)}
+.thread .ref{
+  font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--paper);background:var(--blue);display:inline-block;
+  padding:3px 10px;margin-bottom:12px;font-family:'PT Sans Narrow',sans-serif;
+}
+.msg{display:flex;gap:10px;margin-bottom:14px;position:relative}
+.msg .avatar-sm{
+  width:28px;height:28px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:700;color:#fff;font-family:'PT Sans Narrow',sans-serif;
+}
+.msg .bubble{flex:1}
+.msg .who{font-size:12px;font-weight:700;color:var(--blue-dark)}
+.msg .who .time{font-weight:400;color:var(--muted);margin-left:6px}
+.msg .txt{font-size:14px;line-height:1.5;margin-top:2px}
+.msg.reply{margin-left:38px}
+.msg.reply::before{
+  content:"";position:absolute;left:-16px;top:2px;
+  border-left:2px solid var(--line);border-bottom:2px solid var(--line);
+  width:12px;height:10px;
+}
+.msg .meta{display:flex;gap:10px;margin-top:6px}
+.msg .meta a{font-size:12px;color:var(--blue-dark);text-decoration:none}
+.msg .resolved-tag{
+  font-size:11px;color:#2F6B33;letter-spacing:.06em;text-transform:uppercase;
+  font-family:'PT Sans Narrow',sans-serif;
+}
+.compose{display:flex;gap:8px;margin-top:6px}
+.compose input{
+  flex:1;border:2px solid var(--line);background:var(--paper);
+  padding:9px 12px;font-size:14px;font-family:'PT Sans',sans-serif;border-radius:2px;
+}
+.compose input:focus{outline:none;border-color:var(--blue)}
+.compose button{
+  background:var(--red);border:none;color:#fff;font-weight:700;
+  font-family:'PT Sans Narrow',sans-serif;letter-spacing:.08em;text-transform:uppercase;
+  padding:0 18px;cursor:pointer;border-radius:2px;
+}
+
+/* подвал */
+footer{
+  border-top:4px solid var(--ink);background:var(--ink);color:var(--muted);
+  padding:22px 28px;display:flex;gap:24px;align-items:center;
+  font-size:13px;
+}
+footer .slogan{
+  font-family:'PT Sans Narrow',sans-serif;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--gold);font-size:14px;
+}
+footer .right{margin-left:auto}
+
+/* адаптив */
+@media (max-width:960px){
+  .layout{grid-template-columns:1fr}
+  .mural h1{font-size:24px}
+  .mural .figures{display:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <!-- эмблема: колесо общего дела -->
+    <svg width="40" height="40" viewBox="0 0 40 40">
+      <rect width="40" height="40" fill="#C63A2B" transform="rotate(-4 20 20)"/>
+      <circle cx="20" cy="20" r="10" fill="none" stroke="#FBF7EE" stroke-width="3"/>
+      <line x1="20" y1="4" x2="20" y2="36" stroke="#FBF7EE" stroke-width="3"/>
+      <circle cx="20" cy="20" r="3" fill="#D9A441"/>
+    </svg>
+    <div class="word">Коллекти<span>вист</span></div>
+  </div>
+  <div class="space-switch">
+    <b>Ремонт кухни · заказчик Ирина</b> <span class="chev">▾</span>
+  </div>
+  <nav class="main">
+    <a class="active" href="#">Документы</a>
+    <a href="#">Задачи</a>
+    <a href="#">Закупки</a>
+  </nav>
+  <div class="avatar">П</div>
+</header>
+
+<div class="mural">
+  <div class="rays"></div>
+  <div class="sun"></div>
+  <div class="inner">
+    <h1>
+      Документ: Техническое задание
+      <small>Пространство «Ремонт кухни» · 3 участника · изменён сегодня</small>
+    </h1>
+    <div class="figures">
+      <!-- дайнековские бегущие фигуры -->
+      <svg width="180" height="100" viewBox="0 0 180 100" fill="none">
+        <g fill="#FBF7EE" opacity=".9">
+          <!-- бегуны: вытянутые динамичные силуэты -->
+          <path d="M20 55 L38 48 L36 38 L52 34 L58 44 L46 50 L60 62 L74 58 L70 72 L54 74 L40 68 Z"/>
+          <circle cx="52" cy="26" r="7"/>
+          <path d="M95 60 L112 50 L108 40 L124 38 L130 48 L118 54 L134 64 L128 78 L112 76 L100 68 Z"/>
+          <circle cx="122" cy="28" r="7"/>
+          <path d="M148 58 L162 46 L156 38 L172 40 L174 52 L164 56 L176 68 L166 80 L152 76 L144 66 Z"/>
+          <circle cx="166" cy="28" r="7"/>
+          <path d="M10 88 L170 82 L172 88 L10 94 Z" fill="#D9A441"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <div class="stamp">Единая лента · блоки · комментарии</div>
+</div>
+
+<div class="layout">
+
+  <!-- ЛЕВАЯ КОЛОНКА -->
+  <aside>
+    <div class="panel">
+      <div class="panel-title">Участники <span class="n">3</span></div>
+      <div class="members">
+        <div class="member lead"><div class="avatar" style="width:30px;height:30px;font-size:13px">П</div> Пётр <span class="role">владелец</span></div>
+        <div class="member"><div class="avatar" style="width:30px;height:30px;font-size:13px;background:var(--red);border-color:var(--red)">И</div> Ирина (заказчик) <span class="role">редактор</span></div>
+        <div class="member"><div class="avatar" style="width:30px;height:30px;font-size:13px;background:var(--ink);border-color:var(--ink)">А</div> Анна <span class="role">читатель</span></div>
+      </div>
+      <div class="plus-member">+ пригласить по коду</div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Дежурство по дому</div>
+      <div class="duty">
+        <div class="week">
+          <div class="day">Пн</div><div class="day">Вт</div><div class="day">Ср</div>
+          <div class="day who">Чт</div><div class="day">Пт</div><div class="day who">Сб</div><div class="day">Вс</div>
+        </div>
+        <div class="who-label">Эта неделя: <b>Анна</b> — мусор и полы</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Пространства</div>
+      <div class="members">
+        <div class="member">▸ Ремонт кухни (Ирина)</div>
+        <div class="member">▸ Сайт «Лесной угол»</div>
+        <div class="member">▸ Дом · семья</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ДОКУМЕНТ -->
+  <main>
+    <div class="doc-head">
+      <h2>ТЗ. Ремонт кухни</h2>
+      <div class="doc-meta">
+        Версия от 9 декабря · правки: <b>3</b><br>
+        Автор документа: Пётр
+      </div>
+    </div>
+
+    <div class="doc-toolbar">
+      <button class="btn primary">+ Новый блок</button>
+      <button class="btn">Экспорт PDF</button>
+      <button class="btn">Экспорт .docx</button>
+      <div class="spacer"></div>
+      <button class="btn view">Блоки</button>
+      <button class="btn view on">Вид «Всё вместе»</button>
+    </div>
+
+    <div class="blocks">
+
+      <div class="block">
+        <div class="num owner">1</div>
+        <div class="body">
+          <div class="text">Демонтаж старого гарнитура и плитки на фартуке. Вывоз мусора <span class="check">— на исполнителе</span>.</div>
+          <div class="bar">
+            <span class="author">Ирина</span>
+            <span class="chip open">2 не решено</span>
+            <a class="cbtn hot" href="#">💬 обсудить</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="num">2</div>
+        <div class="body">
+          <div class="text">Стены: выравнивание штукатуркой, шпатлёвка под покраску. Краска — матовая, моющаяся, белая. <b>Цвет фартука обсуждаем отдельно.</b></div>
+          <div class="bar">
+            <span class="author">Пётр</span>
+            <span class="chip resolved">решено</span>
+            <a class="cbtn" href="#">💬 4 ответа</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="num owner">3</div>
+        <div class="body">
+          <div class="text">Сроки: демонтаж — 2 дня, штукатурка — 3 дня, укладка плитки — 4 дня. Итого с запасом: <b>12 рабочих дней</b> с 15 декабря.</div>
+          <div class="bar">
+            <span class="author">Ирина</span>
+            <span class="chip open">1 не решено</span>
+            <a class="cbtn hot" href="#">💬 обсудить</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="num">4</div>
+        <div class="body">
+          <div class="text">Оплата: 50% аванс, 50% по завершении. Смета в приложении <a href="#">смета_v3.pdf</a> (128 КБ).</div>
+          <div class="bar">
+            <span class="author">Пётр</span>
+            <span class="cbtn">💬 1 ответ</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="new-block"><span class="plus">+</span> Написать следующий блок — он будет ваш, правки чужих блоков не предусмотрены</div>
+    </div>
+
+    <!-- ЗАДАЧИ -->
+    <section style="margin-top:44px" class="tasks">
+      <div class="panel-title" style="font-size:17px;color:var(--ink)">Задачи пространства</div>
+      <div class="group">
+        <h4>Просрочено <span class="cnt">1</span></h4>
+        <div class="task" style="border-left-color:var(--red)">
+          <div class="tick"></div><div class="title">Подтвердить выбор плитки с Ириной</div>
+          <span class="due soon">вчера</span>
+          <div class="assignee a-you">П</div>
+        </div>
+      </div>
+      <div class="group">
+        <h4>Сегодня</h4>
+        <div class="task">
+          <div class="tick"></div><div class="title">Согласовать дату демонтажа с рабочими</div>
+          <span class="due">сегодня</span>
+          <div class="assignee a-you">П</div>
+        </div>
+        <div class="task">
+          <div class="tick"></div><div class="title">Выбрать краску для стен (образцы)</div>
+          <span class="due">сегодня</span>
+          <span class="repeat">каждое сб</span>
+          <div class="assignee a-anna">А</div>
+        </div>
+      </div>
+      <div class="group">
+        <h4>Далее</h4>
+        <div class="task">
+          <div class="tick"></div><div class="title">Заказать плитку «под мрамор» — 9 м²</div>
+          <span class="due">18 дек</span>
+          <div class="assignee a-anna">А</div>
+        </div>
+        <div class="task done">
+          <div class="tick"></div><div class="title">Замерить кухню</div>
+          <span class="due">сделано 5 дек</span>
+          <div class="assignee a-you">П</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ОБСУЖДЕНИЕ К БЛОКУ 1 -->
+    <section style="margin-top:36px" class="right-col">
+      <div class="thread">
+        <span class="ref">Блок 1 · демонтаж</span>
+        <div class="msg">
+          <div class="avatar-sm" style="background:var(--red)">И</div>
+          <div class="bubble">
+            <div class="who">Ирина <span class="time">сегодня, 10:14</span></div>
+            <div class="txt">Мусор — кто вывозит? В смете этого нет. И можно ли начать в субботу, а не в понедельник?</div>
+            <div class="meta"><a href="#">Решено</a><a href="#">Ответить</a></div>
+          </div>
+        </div>
+        <div class="msg reply">
+          <div class="avatar-sm" style="background:var(--blue)">П</div>
+          <div class="bubble">
+            <div class="who">Пётр <span class="time">сегодня, 10:31</span></div>
+            <div class="txt">Вывоз — наш, добавлю в смету пунктом 4а. Про субботу: да, если подтвердите плитку к пятнице. Заведу отдельный блок под это.</div>
+          </div>
+        </div>
+        <div class="compose">
+          <input placeholder="Ответить Ирине…">
+          <button>Отправить</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <span class="slogan">Общее дело — общими руками</span>
+  <span>Коллективист · документы, задачи и общие покупки для маленьких коллективов</span>
+  <span class="right">v0.1</span>
+</footer>
+
+</body>
+</html>
